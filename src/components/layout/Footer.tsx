@@ -2,15 +2,15 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 
 const serviceLinks = [
-  { label: "Токарные работы", href: "/services/turning" },
-  { label: "Фрезерные работы", href: "/services/milling" },
-  { label: "По чертежам заказчика", href: "/services/custom" },
-  { label: "Материалы", href: "/services/materials" },
+  { label: "Токарные работы", href: "/uslugi/tokarnye-raboty" },
+  { label: "Фрезерные работы", href: "/uslugi/frezernye-raboty" },
+  { label: "По чертежам заказчика", href: "/uslugi/chertezhi-zakazchika" },
+  { label: "Материалы", href: "/uslugi/materialy" },
 ];
 
 const companyLinks = [
   { label: "О компании", href: "/about" },
-  { label: "Парк оборудования", href: "/equipment" },
+  { label: "Парк оборудования", href: "/oborudovanie" },
   { label: "Портфолио", href: "/portfolio" },
   { label: "Контакты", href: "/contacts" },
 ];

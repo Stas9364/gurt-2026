@@ -2,7 +2,7 @@ import { FadeIn } from "@/components/common/FadeIn";
 import { equipmentData } from "@/data/equipment";
 import { PageHero } from "@/components/common/PageHero";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import { EquipmentCard } from "@/components/common/EquipmentCard";
+import { EquipmentCategoryCard } from "@/components/common/EquipmentCategoryCard";
 import { ContactButton } from "@/components/common/ContactButton";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
@@ -25,7 +25,7 @@ export function EquipmentScreen() {
                 <div className="font-inter text-3xl font-700 text-gradient-blue">
                   {stat.value}
                   {"unit" in stat && stat.unit && (
-                    <span className="text-lg font-400 ml-1 text-[var(--accent)]">{stat.unit}</span>
+                    <span className="text-lg font-400 ml-1 text-(--accent)">{stat.unit}</span>
                   )}
                 </div>
                 <div className="font-mono-tech text-sm text-muted-foreground mt-1">{stat.label}</div>
@@ -35,42 +35,42 @@ export function EquipmentScreen() {
         </Container>
       </div>
 
-      {/* Equipment by category */}
-      {equipmentData.categories.map((category, catIdx) => (
-        <section
-          key={category.id}
-          className={`py-20 ${catIdx % 2 === 1 ? "bg-surface/20 border-y border-border" : ""}`}
-        >
-          <Container>
-            <SectionHeader
-              index={`0${catIdx + 1}`}
-              eyebrow="Оборудование"
-              title={category.name}
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
-              {category.items.map((item, i) => (
-                <FadeIn key={item.model} delay={i * 0.1} className="h-full">
-                  <EquipmentCard
-                    model={item.model}
-                    type={item.type}
-                    manufacturer={item.manufacturer}
-                    specs={[...item.specs]}
-                    cnc={item.cnc}
-                    className="h-full"
-                  />
-                </FadeIn>
-              ))}
-            </div>
-          </Container>
-        </section>
-      ))}
+      {/* Category cards */}
+      <section className="py-20">
+        <Container>
+          <SectionHeader
+            index="01"
+            eyebrow="Категории"
+            title="Выберите тип станков"
+            subtitle="Страница ниже работает как разводящая: откройте нужную категорию и посмотрите назначение оборудования, типовые задачи и конкретные модели станков."
+          />
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {equipmentData.categories.map((category, index) => (
+              <FadeIn key={category.id} delay={index * 0.08} className="h-full">
+                <EquipmentCategoryCard
+                  href={`/oborudovanie/${category.id}`}
+                  title={category.name}
+                  description={category.cardDescription}
+                  placeholderLabel={category.placeholderLabel}
+                  image={category.image}
+                  machineCount={category.items.length}
+                  className="h-full"
+                />
+              </FadeIn>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+
 
       {/* CTA */}
       <section className="py-20 border-t border-border">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="font-mono-tech text-sm text-[var(--accent)] tracking-widest">ПОДХОДИТ ПОД ВАШУ ЗАДАЧУ?</span>
+              <span className="font-mono-tech text-sm text-(--accent) tracking-widest">ПОДХОДИТ ПОД ВАШУ ЗАДАЧУ?</span>
               <h2 className="font-inter text-4xl md:text-5xl font-700 uppercase mt-2 mb-4">
                 Уточните габариты деталей
               </h2>

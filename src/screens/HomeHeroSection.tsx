@@ -106,7 +106,7 @@ export function HomeHeroSection({ videoSrc }: HomeHeroSectionProps) {
               {homeData.hero.cta}
               <span className="ml-1">→</span>
             </ContactButton>
-            <ContactButton href="/equipment" variant="outline" className="text-base px-8 py-3.5">
+            <ContactButton href="/oborudovanie" variant="outline" className="text-base px-8 py-3.5">
               {homeData.hero.ctaSecondary}
             </ContactButton>
           </m.div>
