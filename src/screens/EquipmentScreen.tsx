@@ -59,7 +59,7 @@ export function EquipmentScreen() {
                   title={category.name}
                   description={category.cardDescription}
                   placeholderLabel={category.placeholderLabel}
-                  image={category.image}
+                  // image={category.image}
                   machineCount={category.items.length}
                   inventoryPending={"inventoryPending" in category && category.inventoryPending}
                   className="h-full"
