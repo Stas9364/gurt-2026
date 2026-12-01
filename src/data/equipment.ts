@@ -308,6 +308,7 @@ export const equipmentData = {
       id: "svarochnye-raboty",
       name: "Сварочное оборудование",
       placeholderLabel: "SVR",
+      image: '',
       cardDescription:
         "Обычная и аргонная сварка металлических деталей и узлов. Модели оборудования и технические параметры уточняются.",
       meta: {
@@ -363,6 +364,7 @@ export const equipmentData = {
       id: "plazmennaya-rezka",
       name: "Оборудование для плазменной резки",
       placeholderLabel: "PLZ",
+      image: '',
       cardDescription:
         "Плазменная резка металлических заготовок. Модели оборудования, рабочее поле и допустимая толщина уточняются.",
       meta: {
@@ -405,6 +407,7 @@ export const equipmentData = {
       id: "elektroerozionnye-stanki",
       name: "Электроэрозионные станки",
       placeholderLabel: "EDM",
+      image: '',
       cardDescription:
         "Электроэрозионная обработка токопроводящих материалов. Тип станка и его рабочие параметры уточняются.",
       meta: {
