@@ -4,24 +4,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Container } from "@/components/layout/Container";
+import { contactInfo } from "@/data/contact-info";
+import { ROUTES, SERVICE_LINKS } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Главная", href: "/" },
+  { label: "Главная", href: ROUTES.home },
   {
     label: "Услуги",
-    href: "/uslugi/turning",
-    children: [
-      { label: "Токарные работы", href: "/uslugi/tokarnye-raboty" },
-      { label: "Фрезерные работы", href: "/uslugi/frezernye-raboty" },
-      { label: "По чертежам заказчика", href: "/uslugi/chertezhi-zakazchika" },
-      { label: "Материалы", href: "/uslugi/materialy" },
-    ],
+    href: ROUTES.services.root,
+    children: SERVICE_LINKS,
   },
-  { label: "Оборудование", href: "/oborudovanie" },
-  { label: "Портфолио", href: "/portfolio" },
-  { label: "О компании", href: "/about" },
-  { label: "Контакты", href: "/contacts" },
+  { label: "Оборудование", href: ROUTES.equipment.root },
+  { label: "Портфолио", href: ROUTES.portfolio },
+  { label: "О компании", href: ROUTES.about },
+  { label: "Контакты", href: ROUTES.contacts },
 ];
 
 export function Header() {
@@ -32,7 +29,7 @@ export function Header() {
       <Container>
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link href={ROUTES.home} className="flex items-center gap-3 group">
             <div className="relative w-8 h-8 flex items-center justify-center">
               <div className="absolute inset-0 border border-[var(--accent)] group-hover:scale-110 transition-transform" />
               <span className="font-inter font-700 text-sm text-[var(--accent)] leading-none">Г</span>
@@ -56,7 +53,7 @@ export function Header() {
                     <button
                       className={cn(
                         "px-3 py-2 text-sm font-inter transition-colors",
-                        pathname.startsWith("/services")
+                        pathname.startsWith(ROUTES.services.root)
                           ? "text-[var(--accent)]"
                           : "text-muted-foreground hover:text-foreground"
                       )}
@@ -110,13 +107,13 @@ export function Header() {
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-4">
             <a
-              href="tel:+375291234567"
+              href={contactInfo.phone.href}
               className="font-mono-tech text-sm text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
             >
-              +375 (29) 123-45-67
+              {contactInfo.phone.value}
             </a>
-            <Link
-              href="/contacts"
+              <Link
+                href={ROUTES.contacts}
               className="px-4 py-2 bg-[var(--accent)] text-white text-sm font-inter font-600 hover:bg-[var(--accent-hover)] transition-colors"
             >
               Заказать
@@ -137,7 +134,7 @@ export function Header() {
               className="w-72 bg-[var(--bg-main)] border-l border-border p-0"
             >
               <div className="flex flex-col h-full py-8 px-6">
-                <Link href="/" className="flex items-center gap-3 mb-8">
+                <Link href={ROUTES.home} className="flex items-center gap-3 mb-8">
                   <div className="relative w-8 h-8 flex items-center justify-center border border-[var(--accent)]">
                     <span className="font-inter font-700 text-sm text-[var(--accent)]">Г</span>
                   </div>
@@ -186,13 +183,13 @@ export function Header() {
                 </nav>
                 <div className="mt-auto pt-8 border-t border-border">
                   <a
-                    href="tel:+375291234567"
+                    href={contactInfo.phone.href}
                     className="block font-mono-tech text-sm text-[var(--accent)] mb-3"
                   >
-                    +375 (29) 123-45-67
+                    {contactInfo.phone.value}
                   </a>
                   <Link
-                    href="/contacts"
+                    href={ROUTES.contacts}
                     className="block w-full text-center px-4 py-2.5 bg-[var(--accent)] text-white text-sm font-inter font-600"
                   >
                     Заказать

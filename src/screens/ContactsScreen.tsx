@@ -4,6 +4,9 @@ import { m } from "framer-motion";
 import { contactsData } from "@/data/contacts";
 import { PageHero } from "@/components/common/PageHero";
 import { SectionHeader } from "@/components/common/SectionHeader";
+import { ContactsMapSection } from "@/components/contacts/ContactsMapSection";
+import { ContactRequestForm } from "@/components/contacts/ContactRequestForm";
+import { BankDetailsSection } from "@/components/contacts/BankDetailsSection";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 
@@ -38,7 +41,12 @@ const contactIcons: Record<string, React.ReactNode> = {
 
 export function ContactsScreen() {
   return (
-    <PageWrapper>
+    <PageWrapper
+      breadcrumbs={[
+        { label: "Главная", href: "/" },
+        { label: "Контакты" },
+      ]}
+    >
       <PageHero
         eyebrow={contactsData.hero.eyebrow}
         title={contactsData.hero.title}
@@ -134,108 +142,14 @@ export function ContactsScreen() {
             </div>
 
             {/* Form */}
-            <div>
-              <SectionHeader index="02" eyebrow="Заявка" title={contactsData.form.title} subtitle={contactsData.form.subtitle} />
-
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                {contactsData.form.fields.map((field) => (
-                  <div key={field.name}>
-                    <label className="block font-mono-tech text-sm text-muted-foreground tracking-widest uppercase mb-2">
-                      {field.label}
-                      {field.required && <span className="text-[var(--accent)] ml-1">*</span>}
-                    </label>
-                    {field.type === "textarea" ? (
-                      <textarea
-                        name={field.name}
-                        required={field.required}
-                        rows={5}
-                        className="w-full bg-surface border border-border px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-[var(--accent)] transition-colors resize-none"
-                        placeholder={`Введите ${field.label.toLowerCase()}...`}
-                      />
-                    ) : (
-                      <input
-                        type={field.type}
-                        name={field.name}
-                        required={field.required}
-                        className="w-full bg-surface border border-border px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-[var(--accent)] transition-colors"
-                        placeholder={`Введите ${field.label.toLowerCase()}...`}
-                      />
-                    )}
-                  </div>
-                ))}
-
-                <p className="font-mono-tech text-sm text-muted-foreground">
-                  {contactsData.form.note}
-                </p>
-
-                <button
-                  type="submit"
-                  className="w-full bg-[var(--accent)] text-white py-4 font-inter text-sm font-600 hover:bg-[var(--accent-hover)] transition-colors"
-                >
-                  {contactsData.form.submitButton}
-                </button>
-              </form>
-            </div>
+            <ContactRequestForm />
           </div>
         </Container>
       </section>
 
-      {/* Map placeholder */}
-      <section className="border-t border-border">
-        <div className="h-72 bg-[var(--bg-secondary)] relative overflow-hidden flex items-center justify-center">
-          <div className="grid-bg absolute inset-0 opacity-40" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_40%_50%,rgba(var(--accent-rgb),0.06)_0%,transparent_60%)]" />
-          <div className="relative text-center">
-            <div className="font-inter text-3xl md:text-5xl font-700 text-[rgba(var(--accent-rgb),0.1)] mb-2">
-              МОГИЛЁВ
-            </div>
-            <div className="font-mono-tech text-sm text-muted-foreground tracking-widest mb-4">
-              {contactsData.company.addressShort}
-            </div>
-            <a
-              href={`https://maps.google.com/?q=${contactsData.map.lat},${contactsData.map.lng}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 border border-[var(--accent)] text-[var(--accent)] font-mono-tech text-sm tracking-widest hover:bg-[rgba(var(--accent-rgb),0.1)] transition-colors"
-            >
-              ОТКРЫТЬ В GOOGLE MAPS →
-            </a>
-          </div>
+      <ContactsMapSection />
 
-          {/* Dot */}
-          <div className="absolute top-1/2 left-[40%] w-3 h-3 -translate-x-1/2 -translate-y-1/2">
-            <div className="w-3 h-3 bg-[var(--accent)] rounded-full animate-pulse" />
-            <div className="absolute inset-0 w-3 h-3 bg-[var(--accent)] rounded-full animate-ping opacity-40" />
-          </div>
-        </div>
-      </section>
-
-      {/* Requisites */}
-      <section className="py-16 border-t border-border bg-surface/30">
-        <Container>
-          <h3 className="font-mono-tech text-sm text-[var(--accent)] tracking-widest uppercase mb-6">
-            Банковские реквизиты
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="border border-border bg-surface p-5">
-              <p className="font-mono-tech text-sm text-muted-foreground mb-1">БАНК</p>
-              <p className="text-sm text-foreground">{contactsData.company.bankDetails.bank}</p>
-            </div>
-            <div className="border border-border bg-surface p-5">
-              <p className="font-mono-tech text-sm text-muted-foreground mb-1">РАСЧЁТНЫЙ СЧЁТ</p>
-              <p className="font-mono-tech text-sm text-foreground break-all">
-                {contactsData.company.bankDetails.account}
-              </p>
-            </div>
-            <div className="border border-border bg-surface p-5">
-              <p className="font-mono-tech text-sm text-muted-foreground mb-1">БИК / SWIFT</p>
-              <p className="font-mono-tech text-sm text-foreground">
-                {contactsData.company.bankDetails.bic}
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <BankDetailsSection />
     </PageWrapper>
   );
 }

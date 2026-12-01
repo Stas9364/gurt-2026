@@ -1,15 +1,20 @@
 import { FadeIn } from "@/components/common/FadeIn";
 import { materialsData } from "@/data/services/materials";
 import { PageHero } from "@/components/common/PageHero";
+import { PageCta } from "@/components/common/PageCta";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { TechSpec } from "@/components/common/TechSpec";
-import { ContactButton } from "@/components/common/ContactButton";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 
 export function MaterialsScreen() {
   return (
-    <PageWrapper>
+    <PageWrapper
+      breadcrumbs={[
+        { label: "Главная", href: "/" },
+        { label: "Обработка материалов" },
+      ]}
+    >
       <PageHero
         eyebrow={materialsData.hero.eyebrow}
         title={materialsData.hero.title}
@@ -76,17 +81,12 @@ export function MaterialsScreen() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 border-t border-border">
-        <Container className="text-center">
-          <h2 className="font-inter text-4xl md:text-5xl font-700 uppercase mb-4">
-            Нужна обработка вашего материала?
-          </h2>
-          <p className="text-muted-foreground mb-8">Свяжитесь с нами — уточним возможности и рассчитаем стоимость.</p>
-          <ContactButton href="/contacts" variant="primary" className="px-10 py-4 text-base">
-            Получить расчёт →
-          </ContactButton>
-        </Container>
-      </section>
+      <PageCta
+        title="Нужна обработка вашего материала?"
+        description="Свяжитесь с нами — уточним возможности и рассчитаем стоимость."
+        buttonHref="/contacts"
+        buttonLabel="Получить расчёт →"
+      />
     </PageWrapper>
   );
 }

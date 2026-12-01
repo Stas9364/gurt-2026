@@ -1,8 +1,10 @@
+import { contactInfo } from "@/data/contact-info";
+
 export const contactsData = {
   meta: {
-    title: "Контакты — ГУРТ",
+    title: "Контакты",
     description:
-      "Контакты предприятия ГУРТ. г. Могилёв, ул. Промышленная, 15. Телефон, email, Telegram, Viber. Схема проезда.",
+      "Контакты предприятия ГУРТ. г. Могилев, пер. Гаражный, 15/1. Телефон, email, Telegram, Viber. Схема проезда.",
   },
   hero: {
     eyebrow: "Связь с нами",
@@ -14,8 +16,8 @@ export const contactsData = {
   company: {
     name: 'ООО "ГУРТ"',
     unp: "490291234",
-    address: "212030, Республика Беларусь, г. Могилёв, ул. Промышленная, д. 15",
-    addressShort: "г. Могилёв, ул. Промышленная, 15",
+    address: "Республика Беларусь, г. Могилев, пер. Гаражный, 15/1",
+    addressShort: "г. Могилев, пер. Гаражный, 15/1",
     workingHours: "Пн–Пт: 08:00–17:00, Сб–Вс: выходные",
     bankDetails: {
       bank: 'ОАО "БПС-Сбербанк"',
@@ -27,38 +29,23 @@ export const contactsData = {
   contacts: [
     {
       type: "phone",
-      label: "Телефон",
-      value: "+375 (29) 123-45-67",
-      href: "tel:+375291234567",
-      note: "Вызов, SMS, WhatsApp",
+      ...contactInfo.phone,
     },
     {
       type: "phone2",
-      label: "Телефон (офис)",
-      value: "+375 (0222) 23-45-67",
-      href: "tel:+375222234567",
-      note: "Стационарный",
+      ...contactInfo.officePhone,
     },
     {
       type: "email",
-      label: "Email",
-      value: "info@gurt-machining.by",
-      href: "mailto:info@gurt-machining.by",
-      note: "Для заявок и чертежей",
+      ...contactInfo.email,
     },
     {
       type: "telegram",
-      label: "Telegram",
-      value: "@gurt_by",
-      href: "https://t.me/gurt_by",
-      note: "Быстрый ответ",
+      ...contactInfo.telegram,
     },
     {
       type: "viber",
-      label: "Viber",
-      value: "+375 (29) 123-45-67",
-      href: "viber://chat?number=%2B375291234567",
-      note: "Чат и файлы",
+      ...contactInfo.viber,
     },
   ],
 
@@ -66,12 +53,12 @@ export const contactsData = {
     lat: 53.9045,
     lng: 30.3408,
     zoom: 15,
-    address: "ул. Промышленная, 15, Могилёв",
+    address: "г. Могилев, пер. Гаражный, 15/1",
   },
 
   directions: [
-    "От ж/д вокзала: автобус №12 до остановки «Промышленная», затем 5 минут пешком",
-    "Автомобилем: со стороны Минска по Брестскому шоссе, поворот на ул. Промышленную",
+    "От ж/д вокзала: общественным транспортом до района пер. Гаражный, затем 5 минут пешком",
+    "Автомобилем: со стороны Минска по Брестскому шоссе, далее по навигатору до пер. Гаражный, 15/1",
     "Есть парковка для автомобилей и грузовых фургонов",
   ],
 

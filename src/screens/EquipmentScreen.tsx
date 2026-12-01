@@ -6,10 +6,16 @@ import { EquipmentCategoryCard } from "@/components/common/EquipmentCategoryCard
 import { ContactButton } from "@/components/common/ContactButton";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import { ROUTES } from "@/lib/routes";
 
 export function EquipmentScreen() {
   return (
-    <PageWrapper>
+    <PageWrapper
+      breadcrumbs={[
+        { label: "Главная", href: "/" },
+        { label: "Оборудование" },
+      ]}
+    >
       <PageHero
         eyebrow={equipmentData.hero.eyebrow}
         title={equipmentData.hero.title}
@@ -40,21 +46,22 @@ export function EquipmentScreen() {
         <Container>
           <SectionHeader
             index="01"
-            eyebrow="Категории"
-            title="Выберите тип станков"
-            subtitle="Страница ниже работает как разводящая: откройте нужную категорию и посмотрите назначение оборудования, типовые задачи и конкретные модели станков."
+            eyebrow="Оборудование и технологии"
+            title="Выберите направление"
+            subtitle="Откройте категорию, чтобы узнать о назначении оборудования и типовых задачах. Для опубликованных моделей доступны характеристики; по новым направлениям состав оборудования уточняется."
           />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {equipmentData.categories.map((category, index) => (
               <FadeIn key={category.id} delay={index * 0.08} className="h-full">
                 <EquipmentCategoryCard
-                  href={`/oborudovanie/${category.id}`}
+                  href={`${ROUTES.equipment.root}/${category.id}`}
                   title={category.name}
                   description={category.cardDescription}
                   placeholderLabel={category.placeholderLabel}
                   image={category.image}
                   machineCount={category.items.length}
+                  inventoryPending={"inventoryPending" in category && category.inventoryPending}
                   className="h-full"
                 />
               </FadeIn>
@@ -79,10 +86,18 @@ export function EquipmentScreen() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <ContactButton href="/contacts" variant="primary" className="flex-1 justify-center py-4 text-base">
+              <ContactButton
+                href={ROUTES.contacts}
+                variant="primary"
+                className="flex-1 justify-center py-4 text-base"
+              >
                 Обсудить заказ
               </ContactButton>
-              <ContactButton href="/services/custom" variant="outline" className="flex-1 justify-center py-4 text-base">
+              <ContactButton
+                href={ROUTES.services.custom}
+                variant="outline"
+                className="flex-1 justify-center py-4 text-base"
+              >
                 По чертежам →
               </ContactButton>
             </div>

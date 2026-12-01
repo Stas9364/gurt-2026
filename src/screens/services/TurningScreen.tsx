@@ -1,16 +1,21 @@
 import { FadeIn } from "@/components/common/FadeIn";
 import { turningData } from "@/data/services/turning";
 import { PageHero } from "@/components/common/PageHero";
+import { PageCta } from "@/components/common/PageCta";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { TechSpec } from "@/components/common/TechSpec";
-import { ContactButton } from "@/components/common/ContactButton";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { Badge } from "@/components/ui/badge";
 
 export function TurningScreen() {
   return (
-    <PageWrapper>
+    <PageWrapper
+      breadcrumbs={[
+        { label: "Главная", href: "/" },
+        { label: "Токарная обработка" },
+      ]}
+    >
       <PageHero
         eyebrow={turningData.hero.eyebrow}
         title={turningData.hero.title}
@@ -105,22 +110,17 @@ export function TurningScreen() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 border-t border-border">
-        <Container className="text-center">
-          <Badge className="bg-[rgba(var(--accent-rgb),0.1)] text-[var(--accent)] border border-[rgba(var(--accent-rgb),0.3)] font-mono-tech text-sm tracking-widest rounded-none px-3 py-1 mb-4">
+      <PageCta
+        title="Нужна токарная обработка?"
+        description="Отправьте чертёж или опишите задачу. Расчёт стоимости — бесплатно и в течение 1 рабочего дня."
+        buttonHref="/contacts"
+        buttonLabel="Отправить чертёж →"
+        topSlot={
+          <Badge className="mb-4 rounded-none border border-[rgba(var(--accent-rgb),0.3)] bg-[rgba(var(--accent-rgb),0.1)] px-3 py-1 font-mono-tech text-sm tracking-widest text-[var(--accent)]">
             ОТПРАВИТЬ ЗАПРОС
           </Badge>
-          <h2 className="font-inter text-4xl md:text-5xl font-700 uppercase mb-4">
-            Нужна токарная обработка?
-          </h2>
-          <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-            Отправьте чертёж или опишите задачу. Расчёт стоимости — бесплатно и в течение 1 рабочего дня.
-          </p>
-          <ContactButton href="/contacts" variant="primary" className="px-10 py-4 text-base">
-            Отправить чертёж →
-          </ContactButton>
-        </Container>
-      </section>
+        }
+      />
     </PageWrapper>
   );
 }

@@ -1,15 +1,20 @@
 import { FadeIn } from "@/components/common/FadeIn";
 import { millingData } from "@/data/services/milling";
 import { PageHero } from "@/components/common/PageHero";
+import { PageCta } from "@/components/common/PageCta";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { TechSpec } from "@/components/common/TechSpec";
-import { ContactButton } from "@/components/common/ContactButton";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 
 export function MillingScreen() {
   return (
-    <PageWrapper>
+    <PageWrapper
+      breadcrumbs={[
+        { label: "Главная", href: "/" },
+        { label: "Фрезерная обработка" },
+      ]}
+    >
       <PageHero
         eyebrow={millingData.hero.eyebrow}
         title={millingData.hero.title}
@@ -104,17 +109,12 @@ export function MillingScreen() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 border-t border-border">
-        <Container className="text-center">
-          <h2 className="font-inter text-4xl md:text-5xl font-700 uppercase mb-4">Нужно фрезерование?</h2>
-          <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-            Отправьте чертёж или 3D-модель. Расчёт — бесплатно, ответ — в день обращения.
-          </p>
-          <ContactButton href="/contacts" variant="primary" className="px-10 py-4 text-base">
-            Отправить чертёж →
-          </ContactButton>
-        </Container>
-      </section>
+      <PageCta
+        title="Нужно фрезерование?"
+        description="Отправьте чертёж или 3D-модель. Расчёт — бесплатно, ответ — в день обращения."
+        buttonHref="/contacts"
+        buttonLabel="Отправить чертёж →"
+      />
     </PageWrapper>
   );
 }

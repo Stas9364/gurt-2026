@@ -2,30 +2,38 @@
 
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
-import { EquipmentImageSlider } from "./EquipmentImageSlider";
+import { ImageGallerySlider } from "@/components/common/ImageGallerySlider";
 
-interface EquipmentImageDialogProps {
+interface ImageGalleryDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  model: string;
-  type: string;
+  title: string;
+  subtitle: string;
   images: readonly string[];
+  emptyHint?: string;
 }
 
-export function EquipmentImageDialog({
+export function ImageGalleryDialog({
   open,
   onOpenChange,
-  model,
-  type,
+  title,
+  subtitle,
   images,
-}: EquipmentImageDialogProps) {
+  emptyHint,
+}: ImageGalleryDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className="max-w-[calc(100%-2rem)] overflow-hidden border border-white/10 bg-black p-0 text-foreground md:w-[600px] md:max-w-[600px]"
         showCloseButton
       >
-        <EquipmentImageSlider open={open} model={model} type={type} images={images} />
+        <ImageGallerySlider
+          open={open}
+          title={title}
+          subtitle={subtitle}
+          images={images}
+          emptyHint={emptyHint}
+        />
       </DialogContent>
     </Dialog>
   );

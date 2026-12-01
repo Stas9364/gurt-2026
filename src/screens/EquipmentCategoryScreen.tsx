@@ -6,14 +6,24 @@ import { SectionHeader } from "@/components/common/SectionHeader";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import type { EquipmentCategory } from "@/data/equipment";
+import { ROUTES } from "@/lib/routes";
 
 interface EquipmentCategoryScreenProps {
   category: EquipmentCategory;
 }
 
 export function EquipmentCategoryScreen({ category }: EquipmentCategoryScreenProps) {
+  const inventoryPending = "inventoryPending" in category && category.inventoryPending;
+  const serviceHref = "serviceHref" in category ? category.serviceHref : undefined;
+
   return (
-    <PageWrapper>
+    <PageWrapper
+      breadcrumbs={[
+        { label: "Главная", href: "/" },
+        { label: "Оборудование", href: "/oborudovanie" },
+        { label: category.name },
+      ]}
+    >
       <PageHero
         eyebrow={category.hero.eyebrow}
         title={category.hero.title}
@@ -49,14 +59,17 @@ export function EquipmentCategoryScreen({ category }: EquipmentCategoryScreenPro
               <div className="flex h-full flex-col justify-between border border-border bg-surface p-8">
                 <div>
                   <div className="mb-3 font-mono-tech text-sm uppercase tracking-[0.24em] text-(--accent)">
-                    Состав категории
+                    {inventoryPending ? "Состав оборудования" : "Состав категории"}
                   </div>
                   <h2 className="mb-4 font-inter text-3xl font-700 uppercase tracking-tight text-foreground">
-                    {category.items.length} единиц оборудования
+                    {inventoryPending
+                      ? "Модели уточняются"
+                      : `${category.items.length} единиц оборудования`}
                   </h2>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    Внутри страницы собраны конкретные модели станков, чтобы вы могли быстро оценить
-                    габариты, класс оборудования и применимость под свою задачу.
+                    {inventoryPending
+                      ? "Информация о моделях и технических характеристиках будет добавлена после уточнения состава оборудования."
+                      : "Внутри страницы собраны конкретные модели станков, чтобы вы могли быстро оценить габариты, класс оборудования и применимость под свою задачу."}
                   </p>
                 </div>
 
@@ -77,25 +90,46 @@ export function EquipmentCategoryScreen({ category }: EquipmentCategoryScreenPro
         <Container>
           <SectionHeader
             index="03"
-            eyebrow="Модели"
-            title={`Оборудование в категории "${category.name}"`}
-            subtitle="Каждая карточка ниже показывает конкретную модель оборудования и базовые технические характеристики."
+            eyebrow={inventoryPending ? "Информация" : "Модели"}
+            title={
+              inventoryPending
+                ? category.items.length > 0
+                  ? `Примеры карточек: ${category.name}`
+                  : `Возможности: ${category.name}`
+                : `Оборудование в категории "${category.name}"`
+            }
+            subtitle={
+              inventoryPending
+                ? category.items.length > 0
+                  ? "Это демонстрационные карточки. Замените названия, фотографии и характеристики на фактические данные оборудования перед публикацией."
+                  : "Состав оборудования и технические характеристики добавим после уточнения моделей."
+                : "Каждая карточка ниже показывает конкретную модель оборудования и базовые технические характеристики."
+            }
           />
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {category.items.map((item, index) => (
-              <FadeIn key={item.model} delay={index * 0.08} className="h-full">
-                <EquipmentCard
-                  model={item.model}
-                  type={item.type}
-                  manufacturer={item.manufacturer}
-                  specs={[...item.specs]}
-                  images={item.images}
-                  cnc={item.cnc}
-                  className="h-full"
-                />
-              </FadeIn>
-            ))}
+            {category.items.length > 0 ? (
+              category.items.map((item, index) => (
+                <FadeIn key={item.model} delay={index * 0.08} className="h-full">
+                  <EquipmentCard
+                    model={item.model}
+                    type={item.type}
+                    manufacturer={item.manufacturer}
+                    specs={[...item.specs]}
+                    images={item.images}
+                    cnc={item.cnc}
+                    isMock={"isMock" in item && item.isMock}
+                    className="h-full"
+                  />
+                </FadeIn>
+              ))
+            ) : (
+              <div className="border border-border bg-surface p-8 text-sm leading-relaxed text-muted-foreground sm:col-span-2 xl:col-span-3">
+                {inventoryPending
+                  ? "Карточки оборудования и технические параметры будут опубликованы после уточнения моделей. Возможность выполнения конкретной задачи можно обсудить с нами уже сейчас."
+                  : "Для этой категории пока не добавлены модели оборудования."}
+              </div>
+            )}
           </div>
         </Container>
       </section>
@@ -121,8 +155,12 @@ export function EquipmentCategoryScreen({ category }: EquipmentCategoryScreenPro
               <ContactButton href="/contacts" variant="primary" className="flex-1 justify-center py-4 text-base">
                 Обсудить задачу
               </ContactButton>
-              <ContactButton href="/oborudovanie" variant="outline" className="flex-1 justify-center py-4 text-base">
-                Назад к категориям
+              <ContactButton
+                href={serviceHref || ROUTES.equipment.root}
+                variant="outline"
+                className="flex-1 justify-center py-4 text-base"
+              >
+                {serviceHref ? "Подробнее об услуге →" : "Назад к категориям"}
               </ContactButton>
             </div>
           </div>

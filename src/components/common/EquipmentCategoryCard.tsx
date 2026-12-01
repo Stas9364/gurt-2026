@@ -10,6 +10,7 @@ interface EquipmentCategoryCardProps {
   placeholderLabel: string;
   image?: string;
   machineCount: number;
+  inventoryPending?: boolean;
   className?: string;
 }
 
@@ -20,6 +21,7 @@ export function EquipmentCategoryCard({
   placeholderLabel,
   image,
   machineCount,
+  inventoryPending = false,
   className,
 }: EquipmentCategoryCardProps) {
   return (
@@ -57,7 +59,7 @@ export function EquipmentCategoryCard({
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-4 flex items-center justify-between gap-4">
           <span className="font-mono-tech text-sm uppercase tracking-[0.24em] text-(--accent)">
-            {machineCount} ед.
+            {inventoryPending ? "МОДЕЛИ УТОЧНЯЮТСЯ" : `${machineCount} ед.`}
           </span>
           <span className="font-mono-tech text-sm uppercase tracking-[0.24em] text-muted-foreground transition-colors group-hover:text-(--accent)">
             Подробнее

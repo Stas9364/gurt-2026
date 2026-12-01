@@ -6,8 +6,8 @@ import { useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-const EquipmentImageDialog = dynamic(
-  () => import("@/components/common/EquipmentImageDialog").then((module) => module.EquipmentImageDialog),
+const ImageGalleryDialog = dynamic(
+  () => import("@/components/common/ImageGalleryDialog").then((module) => module.ImageGalleryDialog),
   { ssr: false }
 );
 
@@ -24,6 +24,7 @@ interface EquipmentCardProps {
   image?: string;
   images?: readonly string[];
   cnc?: boolean;
+  isMock?: boolean;
   className?: string;
 }
 
@@ -35,6 +36,7 @@ export function EquipmentCard({
   image,
   images,
   cnc = false,
+  isMock = false,
   className,
 }: EquipmentCardProps) {
   const galleryImages = useMemo(() => {
@@ -49,7 +51,6 @@ export function EquipmentCard({
 
   const [isOpen, setIsOpen] = useState(false);
   const hasRealImages = galleryImages.length > 0;
-  const totalSlides = Math.max(galleryImages.length, 1);
 
   return (
     <>
@@ -88,14 +89,21 @@ export function EquipmentCard({
           <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/55 via-black/10 to-transparent" />
 
           <div className="absolute left-3 top-3 flex items-center gap-2">
+            {isMock && (
+              <Badge className="rounded-none border border-amber-300/30 bg-amber-500/90 px-2 py-0.5 font-mono-tech text-sm tracking-widest text-black">
+                ДЕМО
+              </Badge>
+            )}
             {cnc && (
               <Badge className="rounded-none bg-(--accent) px-2 py-0.5 font-mono-tech text-sm tracking-widest text-white">
                 ЧПУ
               </Badge>
             )}
-            <Badge className="rounded-none border border-white/10 bg-black/45 px-2 py-0.5 font-mono-tech text-sm tracking-widest text-white backdrop-blur-sm">
-              {totalSlides} ФОТО
-            </Badge>
+            {hasRealImages && (
+              <Badge className="rounded-none border border-white/10 bg-black/45 px-2 py-0.5 font-mono-tech text-sm tracking-widest text-white backdrop-blur-sm">
+                {galleryImages.length} ФОТО
+              </Badge>
+            )}
           </div>
 
         </div>
@@ -125,12 +133,13 @@ export function EquipmentCard({
         <div className="absolute right-0 bottom-0 left-0 h-px bg-linear-to-r from-transparent via-[rgba(255,107,0,0)] to-transparent transition-all duration-500 group-hover:via-[rgba(var(--accent-rgb),0.5)]" />
       </button>
 
-      <EquipmentImageDialog
+      <ImageGalleryDialog
         open={isOpen}
         onOpenChange={setIsOpen}
-        model={model}
-        type={type}
+        title={model}
+        subtitle={type}
         images={galleryImages}
+        emptyHint="ДОБАВЬТЕ ИЗОБРАЖЕНИЯ В МАССИВ `images`"
       />
     </>
   );

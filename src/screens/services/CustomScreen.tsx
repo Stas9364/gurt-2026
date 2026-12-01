@@ -8,7 +8,12 @@ import { PageWrapper } from "@/components/layout/PageWrapper";
 
 export function CustomScreen() {
   return (
-    <PageWrapper>
+    <PageWrapper
+      breadcrumbs={[
+        { label: "Главная", href: "/" },
+        { label: "Изготовление деталей по чертежам" },
+      ]}
+    >
       <PageHero
         eyebrow={customData.hero.eyebrow}
         title={customData.hero.title}

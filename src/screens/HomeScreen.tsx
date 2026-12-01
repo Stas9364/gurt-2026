@@ -3,9 +3,11 @@ import { FadeIn } from "@/components/common/FadeIn";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { ServiceCard } from "@/components/common/ServiceCard";
 import { StatCard } from "@/components/common/StatCard";
+import { SupplyMap } from "@/components/common/SupplyMap";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { homeData } from "@/data/home";
+import { ROUTES } from "@/lib/routes";
 import { HomeHeroSection } from "./HomeHeroSection";
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -36,6 +38,25 @@ const serviceIcons: Record<string, React.ReactNode> = {
       <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
     </svg>
   ),
+  welding: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M5 19l5-5M14 10l5-5M12 4v3M20 12h-3M7 8l2 2M17 16l2 2" />
+      <path d="M8 16l-2-2M14 12l-2-2" />
+    </svg>
+  ),
+  plasma: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M8 3l8 8M6 5l5 5M14 13l5 5M4 20l5-5M16 8l4-4M7 12l-3 3" />
+      <path d="M13 18h7M16.5 15v6" />
+    </svg>
+  ),
+  "electrical-discharge": (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 1v3M12 20v3M1 12h3M20 12h3M5 5l2 2M17 17l2 2" />
+    </svg>
+  ),
 };
 
 export function HomeScreen() {
@@ -48,7 +69,7 @@ export function HomeScreen() {
       <section className="border-y border-border bg-surface/50 py-16">
         <Container>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {homeData.stats.map((stat, i) => (
+            {homeData.stats.map((stat) => (
                 <StatCard
                   key={stat.label}
                   value={stat.value}
@@ -119,7 +140,7 @@ export function HomeScreen() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <ContactButton href="/portfolio" variant="outline">
+            <ContactButton href={ROUTES.portfolio} variant="outline">
               Смотреть всё портфолио →
             </ContactButton>
           </div>
@@ -142,26 +163,14 @@ export function HomeScreen() {
                   <div key={region.name} className="flex items-center gap-3 p-4 border border-border bg-surface">
                     <span className="font-mono-tech text-sm text-[var(--accent)] font-500 w-8">{region.country}</span>
                     <div>
-                      <p className="text-sm font-500 text-foreground">{region.name}</p>
+                      <p className="text-sm font-500 text-foreground">{region.to}</p>
                       <p className="font-mono-tech text-sm text-muted-foreground">{region.role}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="relative h-80 lg:h-96 border border-border bg-surface overflow-hidden">
-              <div className="grid-bg absolute inset-0" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(var(--accent-rgb),0.08)_0%,transparent_70%)]" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="font-inter text-4xl md:text-6xl font-700 text-[rgba(var(--accent-rgb),0.12)]">BY / RU</div>
-                  <div className="font-mono-tech text-sm text-muted-foreground mt-2 tracking-widest">[КАРТА ПОСТАВОК]</div>
-                </div>
-              </div>
-              <div className="absolute top-1/2 left-1/3 w-2 h-2 bg-[var(--accent)] rounded-full animate-pulse" />
-              <div className="absolute top-1/3 right-1/3 w-2 h-2 bg-[var(--accent)] rounded-full animate-pulse delay-300" />
-              <div className="absolute bottom-1/3 right-1/4 w-2 h-2 bg-[var(--accent)]/50 rounded-full animate-pulse delay-600" />
-            </div>
+            <SupplyMap regions={homeData.geography.regions} />
           </div>
         </Container>
       </section>
@@ -176,10 +185,14 @@ export function HomeScreen() {
             </h2>
             <p className="text-muted-foreground text-lg mb-10">{homeData.cta.subtitle}</p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <ContactButton href="/contacts" variant="primary" className="text-base px-10 py-4">
+              <ContactButton href={ROUTES.contacts} variant="primary" className="text-base px-10 py-4">
                 {homeData.cta.button}
               </ContactButton>
-              <ContactButton href="/services/custom" variant="outline" className="text-base px-10 py-4">
+              <ContactButton
+                href={ROUTES.services.custom}
+                variant="outline"
+                className="text-base px-10 py-4"
+              >
                 Узнать о возможностях
               </ContactButton>
             </div>

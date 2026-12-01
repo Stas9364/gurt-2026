@@ -1,9 +1,11 @@
+import { ROUTES } from "@/lib/routes";
+
 export const homeData = {
   hero: {
     eyebrow: "Точная механообработка с 1994 года",
     title: "Сложная мехобработка: от одного эскиза до серийного производства",
     subtitle:
-      "Производство деталей любой сложности на современных ЧПУ-станках. Токарные, фрезерные и шлифовальные операции с допусками до 0.01 мм.",
+      "Производство деталей любой сложности. Токарные, фрезерные и шлифовальные операции с допусками до 0.01 мм.",
     cta: "Отправить чертёж",
     ctaSecondary: "Посмотреть оборудование",
   },
@@ -24,7 +26,7 @@ export const homeData = {
     {
       value: "15+",
       unit: "",
-      label: "Единиц ЧПУ-оборудования",
+      label: "Единиц оборудования",
       description: "Токарные, фрезерные, шлиф.",
     },
     {
@@ -41,7 +43,7 @@ export const homeData = {
       title: "Токарные работы",
       description:
         "ЧПУ и универсальные токарные станки. Наружная и внутренняя обработка, нарезание резьбы, работа с каленными сталями.",
-      href: "/services/turning",
+      href: ROUTES.services.turning,
       icon: "lathe",
       features: ["Ø до 500 мм", "Длина до 2000 мм", "Резьба любого профиля"],
     },
@@ -50,7 +52,7 @@ export const homeData = {
       title: "Фрезерные работы",
       description:
         "3-х и 4-х осевая обработка. Фрезеровка корпусных деталей, пазов, плоскостей, сложных поверхностей.",
-      href: "/services/milling",
+      href: ROUTES.services.milling,
       icon: "mill",
       features: ["3-4 осевая обработка", "Корпусные детали", "Сложные профили"],
     },
@@ -59,7 +61,7 @@ export const homeData = {
       title: "По чертежам заказчика",
       description:
         "Изготовление деталей и узлов по вашим чертежам, эскизам или 3D-моделям. Единичное и серийное производство.",
-      href: "/services/custom",
+      href: ROUTES.services.custom,
       icon: "blueprint",
       features: ["Единичное производство", "Малые серии", "DXF / STEP / PDF"],
     },
@@ -68,9 +70,36 @@ export const homeData = {
       title: "Все виды металлов",
       description:
         "Нержавеющая сталь, алюминий, латунь, бронза, специальные сплавы. Работаем с материалами заказчика.",
-      href: "/services/materials",
+      href: ROUTES.services.materials,
       icon: "metal",
       features: ["Нержавеющая сталь", "Алюминий / Латунь", "Спецсплавы"],
+    },
+    {
+      id: "welding",
+      title: "Сварочные работы",
+      description:
+        "Обычная и аргонная сварка металлических деталей и узлов. Возможность выполнения работ уточним по чертежу и материалу.",
+      href: ROUTES.services.welding,
+      icon: "welding",
+      features: ["Обычная сварка", "Аргонная сварка"],
+    },
+    {
+      id: "plasma-cutting",
+      title: "Плазменная резка",
+      description:
+        "Резка металлических заготовок плазменной дугой. Параметры обработки согласуем по чертежу и материалу.",
+      href: ROUTES.services.plasmaCutting,
+      icon: "plasma",
+      features: ["Раскрой металла", "Параметры — по запросу"],
+    },
+    {
+      id: "electrical-discharge",
+      title: "Электроэрозионная обработка",
+      description:
+        "Обработка токопроводящих материалов электрическими разрядами для задач со сложной геометрией.",
+      href: ROUTES.services.electricalDischarge,
+      icon: "electrical-discharge",
+      features: ["Сложные контуры", "Возможность — по чертежу"],
     },
   ],
 
@@ -96,10 +125,8 @@ export const homeData = {
     title: "Поставки",
     description: "Работаем с заказчиками из Беларуси и России",
     regions: [
-      { name: "Могилёв", role: "Производство", country: "BY" },
-      { name: "Минск", role: "Клиенты", country: "BY" },
-      { name: "Москва", role: "Клиенты", country: "RU" },
-      { name: "Санкт-Петербург", role: "Клиенты", country: "RU" },
+      { name: "Минск", role: "Поставки", to: 'Беларусь', country: "BY", lat: 53.9, lng: 27.56 },
+      { name: "Москва", role: "Поставки", to: 'Россия', country: "RU", lat: 55.76, lng: 37.62 },
     ],
   },
 

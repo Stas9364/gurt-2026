@@ -5,7 +5,7 @@ import { m, AnimatePresence } from "framer-motion";
 import { portfolioData, type PortfolioCategory } from "@/data/portfolio";
 import { PageHero } from "@/components/common/PageHero";
 import { PortfolioCard } from "@/components/common/PortfolioCard";
-import { ContactButton } from "@/components/common/ContactButton";
+import { PageCta } from "@/components/common/PageCta";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { cn } from "@/lib/utils";
@@ -19,7 +19,12 @@ export function PortfolioScreen() {
       : portfolioData.items.filter((item) => item.category === activeCategory);
 
   return (
-    <PageWrapper>
+    <PageWrapper
+      breadcrumbs={[
+        { label: "Главная", href: "/" },
+        { label: "Портфолио" },
+      ]}
+    >
       <PageHero
         eyebrow={portfolioData.hero.eyebrow}
         title={portfolioData.hero.title}
@@ -86,19 +91,14 @@ export function PortfolioScreen() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 border-t border-border bg-surface/30">
-        <Container className="text-center">
-          <h2 className="font-inter text-3xl sm:text-4xl md:text-5xl font-700 uppercase mb-4">
-            Нужна похожая деталь?
-          </h2>
-          <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-            Пришлите чертёж или опишите задачу — рассчитаем и изготовим.
-          </p>
-          <ContactButton href="/contacts" variant="primary" className="px-10 py-4 text-base">
-            Обсудить заказ →
-          </ContactButton>
-        </Container>
-      </section>
+      <PageCta
+        title="Нужна похожая деталь?"
+        description="Пришлите чертёж или опишите задачу — рассчитаем и изготовим."
+        buttonHref="/contacts"
+        buttonLabel="Обсудить заказ →"
+        sectionClassName="bg-surface/30"
+        titleClassName="text-3xl sm:text-4xl"
+      />
     </PageWrapper>
   );
 }

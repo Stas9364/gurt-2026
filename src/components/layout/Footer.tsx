@@ -1,18 +1,15 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { contactInfo } from "@/data/contact-info";
+import { ROUTES, SERVICE_LINKS } from "@/lib/routes";
 
-const serviceLinks = [
-  { label: "Токарные работы", href: "/uslugi/tokarnye-raboty" },
-  { label: "Фрезерные работы", href: "/uslugi/frezernye-raboty" },
-  { label: "По чертежам заказчика", href: "/uslugi/chertezhi-zakazchika" },
-  { label: "Материалы", href: "/uslugi/materialy" },
-];
+const serviceLinks = [...SERVICE_LINKS];
 
 const companyLinks = [
-  { label: "О компании", href: "/about" },
-  { label: "Парк оборудования", href: "/oborudovanie" },
-  { label: "Портфолио", href: "/portfolio" },
-  { label: "Контакты", href: "/contacts" },
+  { label: "О компании", href: ROUTES.about },
+  { label: "Парк оборудования", href: ROUTES.equipment.root },
+  { label: "Портфолио", href: ROUTES.portfolio },
+  { label: "Контакты", href: ROUTES.contacts },
 ];
 
 export function Footer() {
@@ -22,7 +19,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-3 mb-5">
+            <Link href={ROUTES.home} className="inline-flex items-center gap-3 mb-5">
               <div className="relative w-9 h-9 flex items-center justify-center border border-[var(--accent)]">
                 <span className="font-inter font-700 text-base text-[var(--accent)]">Г</span>
               </div>
@@ -41,7 +38,7 @@ export function Footer() {
             <div className="space-y-1">
               <p className="font-mono-tech text-sm text-[var(--accent)]">УНП: 490291234</p>
               <p className="font-mono-tech text-sm text-muted-foreground">
-                г. Могилёв, ул. Промышленная, 15
+                г. Могилев, пер. Гаражный, 15/1
               </p>
             </div>
           </div>
@@ -93,19 +90,19 @@ export function Footer() {
               <div>
                 <p className="text-sm text-muted-foreground mb-0.5">Телефон</p>
                 <a
-                  href="tel:+375291234567"
+                  href={contactInfo.phone.href}
                   className="font-mono-tech text-sm text-foreground hover:text-[var(--accent)] transition-colors"
                 >
-                  +375 (29) 123-45-67
+                  {contactInfo.phone.value}
                 </a>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground mb-0.5">Email</p>
                 <a
-                  href="mailto:info@gurt-machining.by"
+                  href={contactInfo.email.href}
                   className="text-sm text-foreground hover:text-[var(--accent)] transition-colors"
                 >
-                  info@gurt-machining.by
+                  {contactInfo.email.value}
                 </a>
               </div>
               <div>
@@ -116,7 +113,7 @@ export function Footer() {
               </div>
               <div className="flex gap-3 pt-2">
                 <a
-                  href="https://t.me/gurt_by"
+                  href={contactInfo.telegram.href}
                   className="w-8 h-8 flex items-center justify-center border border-border hover:border-[var(--accent)] hover:text-[var(--accent)] text-muted-foreground transition-colors"
                   aria-label="Telegram"
                 >
@@ -125,7 +122,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="viber://chat?number=%2B375291234567"
+                  href={contactInfo.viber.href}
                   className="w-8 h-8 flex items-center justify-center border border-border hover:border-[var(--accent)] hover:text-[var(--accent)] text-muted-foreground transition-colors"
                   aria-label="Viber"
                 >
@@ -142,9 +139,6 @@ export function Footer() {
         <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} ГУРТ. Все права защищены.
-          </p>
-          <p className="font-mono-tech text-sm text-muted-foreground">
-            ISO 9001 / Допуски до 0.01 мм / Беларусь — Россия
           </p>
         </div>
       </Container>

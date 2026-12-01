@@ -9,14 +9,21 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-interface EquipmentImageSliderProps {
+interface ImageGallerySliderProps {
   open: boolean;
-  model: string;
-  type: string;
+  title: string;
+  subtitle: string;
   images: readonly string[];
+  emptyHint?: string;
 }
 
-export function EquipmentImageSlider({ open, model, type, images }: EquipmentImageSliderProps) {
+export function ImageGallerySlider({
+  open,
+  title,
+  subtitle,
+  images,
+  emptyHint = "ДОБАВЬТЕ ИЗОБРАЖЕНИЯ В МАССИВ `images`",
+}: ImageGallerySliderProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -90,12 +97,12 @@ export function EquipmentImageSlider({ open, model, type, images }: EquipmentIma
           <div className="flex h-full">
             {images.map((imageSource, index) => (
               <div
-                key={`${model}-image-${index}`}
+                key={`${title}-image-${index}`}
                 className="relative min-h-[520px] min-w-0 flex-[0_0_100%] md:h-[800px] md:min-h-[800px]"
               >
                 <Image
                   src={imageSource}
-                  alt={`${model} — фото ${index + 1}`}
+                  alt={`${title} — фото ${index + 1}`}
                   fill
                   unoptimized
                   sizes="100vw"
@@ -110,10 +117,10 @@ export function EquipmentImageSlider({ open, model, type, images }: EquipmentIma
           <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-white/5">
             <ImageIcon className="h-7 w-7 text-white/70" />
           </div>
-          <div className="mb-2 font-inter text-4xl font-700 uppercase tracking-[0.12em] text-white/90">{type}</div>
-          <p className="max-w-md font-mono-tech text-sm tracking-[0.24em] text-white/55">
-            ДОБАВЬТЕ ИЗОБРАЖЕНИЯ В МАССИВ `images`
-          </p>
+          <div className="mb-2 font-inter text-4xl font-700 uppercase tracking-[0.12em] text-white/90">
+            {subtitle}
+          </div>
+          <p className="max-w-md font-mono-tech text-sm tracking-[0.24em] text-white/55">{emptyHint}</p>
         </div>
       )}
 
@@ -163,7 +170,7 @@ export function EquipmentImageSlider({ open, model, type, images }: EquipmentIma
 
               return (
                 <button
-                  key={`${model}-thumb-${index}`}
+                  key={`${title}-thumb-${index}`}
                   type="button"
                   onClick={() => emblaApi?.scrollTo(index)}
                   className={cn(
@@ -176,7 +183,7 @@ export function EquipmentImageSlider({ open, model, type, images }: EquipmentIma
                 >
                   <Image
                     src={thumbnailImage}
-                    alt={`${model} — миниатюра ${index + 1}`}
+                    alt={`${title} — миниатюра ${index + 1}`}
                     fill
                     unoptimized
                     sizes="96px"

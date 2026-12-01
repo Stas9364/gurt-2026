@@ -1,6 +1,8 @@
+import { contactInfo } from "@/data/contact-info";
+
 export const customData = {
   meta: {
-    title: "Изготовление деталей по чертежам заказчика — ГУРТ",
+    title: "Изготовление деталей по чертежам заказчика",
     description:
       "Изготовление деталей по вашим чертежам, эскизам и 3D-моделям. Единичные заказы и серийное производство. Гарантия качества.",
   },
@@ -90,7 +92,7 @@ export const customData = {
   cta: {
     title: "Отправьте чертёж прямо сейчас",
     subtitle: "Расчёт стоимости — бесплатно. Ответ — в течение 1 рабочего дня.",
-    email: "info@gurt-machining.by",
-    telegram: "https://t.me/gurt_by",
+    email: contactInfo.email.value,
+    telegram: contactInfo.telegram.href,
   },
 } as const;
