@@ -26,7 +26,12 @@ export default function Page() {
     <>
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <ProcessServiceScreen service={weldingData} />
+      <ProcessServiceScreen
+        service={weldingData}
+        equipmentLinks={[
+          { label: "Сварочное оборудование", href: ROUTES.equipment.welding },
+        ]}
+      />
     </>
   );
 }

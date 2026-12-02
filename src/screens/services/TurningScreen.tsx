@@ -7,6 +7,9 @@ import { TechSpec } from "@/components/common/TechSpec";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { Badge } from "@/components/ui/badge";
+import { FaqSection } from "@/components/common/FaqSection";
+import { EquipmentLinks } from "@/components/common/EquipmentLinks";
+import { ROUTES } from "@/lib/routes";
 
 export function TurningScreen() {
   return (
@@ -93,21 +96,13 @@ export function TurningScreen() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 border-t border-border bg-surface/30">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader index="05" eyebrow="FAQ" title="Частые вопросы" centered />
-          <div className="space-y-4">
-            {turningData.faq.map((item, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
-                <div className="border border-border bg-surface p-6">
-                  <h4 className="font-inter text-sm font-500 text-[var(--accent)] mb-3">{item.q}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection items={turningData.faq} />
+
+      <EquipmentLinks
+        links={[
+          { label: "Токарные станки", href: ROUTES.equipment.turning },
+        ]}
+      />
 
       {/* CTA */}
       <PageCta

@@ -22,8 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "ГУРТ — Точная механообработка",
-    template: "%s | ГУРТ",
+    default: "Механообработка в Могилёве",
+    template: "%s | НТООО «ГУРТ»",
   },
   description:
     "Производство деталей любой сложности: токарные, фрезерные и шлифовальные работы, сварка, плазменная резка и электроэрозионная обработка. Беларусь, Могилёв.",

@@ -26,7 +26,12 @@ export default function Page() {
     <>
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <ProcessServiceScreen service={electricalDischargeData} />
+      <ProcessServiceScreen
+        service={electricalDischargeData}
+        equipmentLinks={[
+          { label: "Электроэрозионные станки", href: ROUTES.equipment.electricalDischarge },
+        ]}
+      />
     </>
   );
 }

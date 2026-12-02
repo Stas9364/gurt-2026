@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { contactInfo } from "@/data/contact-info";
 import { ROUTES, SERVICE_LINKS } from "@/lib/routes";
+import { contactsData } from '@/data/contacts';
 
 const serviceLinks = [...SERVICE_LINKS];
 
@@ -36,7 +37,7 @@ export function Footer() {
               Точная механическая обработка металлов. Работаем с 1994 года. Партнёр БРУ.
             </p>
             <div className="space-y-1">
-              <p className="font-mono-tech text-sm text-[var(--accent)]">УНП: 490291234</p>
+              <p className="font-mono-tech text-sm text-[var(--accent)]">НТООО «ГУРТ» · УНП: 490291234</p>
               <p className="font-mono-tech text-sm text-muted-foreground">
                 г. Могилев, пер. Гаражный, 15/1
               </p>
@@ -108,7 +109,7 @@ export function Footer() {
               <div>
                 <p className="text-sm text-muted-foreground mb-0.5">Время работы</p>
                 <p className="font-mono-tech text-sm text-foreground">
-                  Пн–Пт: 08:00–17:00
+                  {contactsData.company.workingHours}
                 </p>
               </div>
               <div className="flex gap-3 pt-2">

@@ -32,6 +32,9 @@ export async function generateMetadata({
       title: currentCategory.meta.title,
       description: currentCategory.meta.description,
       path: `/oborudovanie/${currentCategory.id}`,
+      noIndex:
+        "inventoryPending" in currentCategory &&
+        Boolean(currentCategory.inventoryPending),
     }),
   };
 }

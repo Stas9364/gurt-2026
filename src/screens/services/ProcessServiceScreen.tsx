@@ -2,9 +2,12 @@ import { FadeIn } from "@/components/common/FadeIn";
 import { PageCta } from "@/components/common/PageCta";
 import { PageHero } from "@/components/common/PageHero";
 import { SectionHeader } from "@/components/common/SectionHeader";
+import { TechSpec } from "@/components/common/TechSpec";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { ROUTES } from "@/lib/routes";
+import { FaqSection } from "@/components/common/FaqSection";
+import { EquipmentLinks } from "@/components/common/EquipmentLinks";
 
 interface ProcessService {
   hero: {
@@ -16,17 +19,34 @@ interface ProcessService {
     title: string;
     description: string;
   }[];
+  operations: readonly string[];
+  accuracy: {
+    title: string;
+    items: readonly {
+      label: string;
+      value: string;
+      highlight?: boolean;
+    }[];
+  };
   requestDetails: readonly {
     title: string;
     description: string;
+  }[];
+  faq?: readonly {
+    q: string;
+    a: string;
   }[];
 }
 
 interface ProcessServiceScreenProps {
   service: ProcessService;
+  equipmentLinks: readonly {
+    label: string;
+    href: string;
+  }[];
 }
 
-export function ProcessServiceScreen({ service }: ProcessServiceScreenProps) {
+export function ProcessServiceScreen({ service, equipmentLinks }: ProcessServiceScreenProps) {
   return (
     <PageWrapper
       breadcrumbs={[
@@ -66,8 +86,32 @@ export function ProcessServiceScreen({ service }: ProcessServiceScreenProps) {
 
       <section className="border-y border-border bg-surface/30 py-20">
         <Container>
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
+            <div>
+              <SectionHeader index="02" eyebrow="Операции" title="Виды работ" />
+              <FadeIn>
+                <ul className="space-y-3">
+                  {service.operations.map((operation) => (
+                    <li key={operation} className="flex items-center gap-3 text-sm text-foreground">
+                      <span className="h-1.5 w-1.5 shrink-0 bg-[var(--accent)]" />
+                      {operation}
+                    </li>
+                  ))}
+                </ul>
+              </FadeIn>
+            </div>
+            <div>
+              <SectionHeader index="03" eyebrow="Точность" title={service.accuracy.title} />
+              <TechSpec items={service.accuracy.items.map((item) => ({ ...item }))} />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20">
+        <Container>
           <SectionHeader
-            index="02"
+            index="04"
             eyebrow="Заявка"
             title="Что приложить для расчёта"
             subtitle="Чем точнее исходные данные, тем проще оценить возможность и параметры выполнения заказа."
@@ -88,6 +132,10 @@ export function ProcessServiceScreen({ service }: ProcessServiceScreenProps) {
           </div>
         </Container>
       </section>
+
+      {service.faq && <FaqSection items={service.faq} index="05" />}
+
+      <EquipmentLinks links={equipmentLinks} />
 
       <PageCta
         title="Обсудим вашу задачу"

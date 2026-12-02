@@ -26,7 +26,12 @@ export default function Page() {
     <>
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <ProcessServiceScreen service={plasmaCuttingData} />
+      <ProcessServiceScreen
+        service={plasmaCuttingData}
+        equipmentLinks={[
+          { label: "Оборудование для плазменной резки", href: ROUTES.equipment.plasma },
+        ]}
+      />
     </>
   );
 }

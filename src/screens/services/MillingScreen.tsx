@@ -6,6 +6,9 @@ import { SectionHeader } from "@/components/common/SectionHeader";
 import { TechSpec } from "@/components/common/TechSpec";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import { FaqSection } from "@/components/common/FaqSection";
+import { EquipmentLinks } from "@/components/common/EquipmentLinks";
+import { ROUTES } from "@/lib/routes";
 
 export function MillingScreen() {
   return (
@@ -92,21 +95,13 @@ export function MillingScreen() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 border-t border-border bg-surface/30">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader index="05" eyebrow="FAQ" title="Частые вопросы" centered />
-          <div className="space-y-4">
-            {millingData.faq.map((item, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
-                <div className="border border-border bg-surface p-6">
-                  <h4 className="font-inter text-sm font-500 text-[var(--accent)] mb-3">{item.q}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection items={millingData.faq} />
+
+      <EquipmentLinks
+        links={[
+          { label: "Фрезерные станки", href: ROUTES.equipment.milling },
+        ]}
+      />
 
       {/* CTA */}
       <PageCta

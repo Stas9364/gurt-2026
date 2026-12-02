@@ -15,6 +15,8 @@ interface EquipmentCategoryScreenProps {
 export function EquipmentCategoryScreen({ category }: EquipmentCategoryScreenProps) {
   const inventoryPending = "inventoryPending" in category && category.inventoryPending;
   const serviceHref = "serviceHref" in category ? category.serviceHref : undefined;
+  const serviceLabel =
+    "serviceLabel" in category ? category.serviceLabel : "Изготовление по чертежам";
 
   return (
     <PageWrapper
@@ -149,6 +151,18 @@ export function EquipmentCategoryScreen({ category }: EquipmentCategoryScreenPro
                 оптимальный маршрут обработки и подберём нужный тип станков под объём и требования к
                 точности.
               </p>
+              {serviceHref && (
+                <p className="mt-4 text-sm text-muted-foreground">
+                  На этом оборудовании доступна услуга{" "}
+                  <a
+                    href={serviceHref}
+                    className="font-500 text-[var(--accent)] underline decoration-[rgba(var(--accent-rgb),0.35)] underline-offset-4"
+                  >
+                    «{serviceLabel}»
+                  </a>
+                  .
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col gap-4 sm:flex-row">
@@ -160,7 +174,7 @@ export function EquipmentCategoryScreen({ category }: EquipmentCategoryScreenPro
                 variant="outline"
                 className="flex-1 justify-center py-4 text-base"
               >
-                {serviceHref ? "Подробнее об услуге →" : "Назад к категориям"}
+                {serviceHref ? `${serviceLabel} →` : "Назад к категориям"}
               </ContactButton>
             </div>
           </div>

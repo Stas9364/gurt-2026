@@ -5,6 +5,9 @@ import { SectionHeader } from "@/components/common/SectionHeader";
 import { ContactButton } from "@/components/common/ContactButton";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import { FaqSection } from "@/components/common/FaqSection";
+import { EquipmentLinks } from "@/components/common/EquipmentLinks";
+import { ROUTES } from "@/lib/routes";
 
 export function CustomScreen() {
   return (
@@ -110,6 +113,15 @@ export function CustomScreen() {
           </div>
         </Container>
       </section>
+
+      <FaqSection items={customData.faq} index="05" />
+
+      <EquipmentLinks
+        title="Подобрать оборудование для детали"
+        links={[
+          { label: "Парк оборудования", href: ROUTES.equipment.root },
+        ]}
+      />
 
       {/* CTA */}
       <section className="py-24 border-t border-border">

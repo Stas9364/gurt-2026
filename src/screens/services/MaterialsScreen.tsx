@@ -6,6 +6,9 @@ import { SectionHeader } from "@/components/common/SectionHeader";
 import { TechSpec } from "@/components/common/TechSpec";
 import { Container } from "@/components/layout/Container";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import { FaqSection } from "@/components/common/FaqSection";
+import { EquipmentLinks } from "@/components/common/EquipmentLinks";
+import { ROUTES } from "@/lib/routes";
 
 export function MaterialsScreen() {
   return (
@@ -79,6 +82,17 @@ export function MaterialsScreen() {
           </div>
         </Container>
       </section>
+
+      <FaqSection items={materialsData.faq} index="03" />
+
+      <EquipmentLinks
+        title="Оборудование для обработки материалов"
+        links={[
+          { label: "Токарные станки", href: ROUTES.equipment.turning },
+          { label: "Фрезерные станки", href: ROUTES.equipment.milling },
+          { label: "Шлифовальные станки", href: ROUTES.equipment.grinding },
+        ]}
+      />
 
       {/* CTA */}
       <PageCta

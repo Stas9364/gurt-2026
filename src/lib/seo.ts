@@ -3,8 +3,8 @@ import { contactInfo } from "@/data/contact-info";
 import { contactsData } from "@/data/contacts";
 
 const SITE_NAME = "ГУРТ";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-const DEFAULT_OG_IMAGE = "/og-image.jpg";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+const DEFAULT_OG_IMAGE = "/og-image.png";
 const ORGANIZATION_NAME = contactsData.company.name;
 
 type PageMetadataInput = {
@@ -27,6 +27,11 @@ type ServiceJsonLdInput = {
 type BreadcrumbJsonLdItem = {
   name: string;
   path: string;
+};
+
+type FaqJsonLdItem = {
+  question: string;
+  answer: string;
 };
 
 function toAbsoluteUrl(path: string) {
@@ -93,16 +98,36 @@ export function createPageMetadata({
 export function createOrganizationJsonLd(): JsonLd {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["Organization", "LocalBusiness"],
+    "@id": `${SITE_URL}/#organization`,
     name: ORGANIZATION_NAME,
+    legalName: contactsData.company.legalName,
+    taxID: contactsData.company.unp,
     url: SITE_URL,
     telephone: contactInfo.phone.href.replace("tel:", ""),
     email: contactInfo.email.value,
     address: {
       "@type": "PostalAddress",
-      streetAddress: contactsData.company.address,
-      addressLocality: "Могилев",
-      addressCountry: "BY",
+      streetAddress: contactsData.company.streetAddress,
+      addressLocality: contactsData.company.locality,
+      addressCountry: contactsData.company.countryCode,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: contactsData.map.lat,
+      longitude: contactsData.map.lng,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:30",
+        closes: "17:30",
+      },
+    ],
+    areaServed: {
+      "@type": "Country",
+      name: "Беларусь",
     },
   };
 }
@@ -154,6 +179,21 @@ export function createBreadcrumbJsonLd(items: BreadcrumbJsonLdItem[]): JsonLd {
       position: index + 1,
       name: item.name,
       item: toAbsoluteUrl(item.path),
+    })),
+  };
+}
+
+export function createFaqJsonLd(items: FaqJsonLdItem[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
     })),
   };
 }

@@ -5,6 +5,13 @@ export const ROUTES = {
   portfolio: "/portfolio",
   equipment: {
     root: "/oborudovanie",
+    turning: "/oborudovanie/tokarnye-stanki",
+    milling: "/oborudovanie/frezernye-stanki",
+    grinding: "/oborudovanie/shlifovalnye-stanki",
+    welding: "/oborudovanie/svarochnye-raboty",
+    plasma: "/oborudovanie/plazmennaya-rezka",
+    electricalDischarge: "/oborudovanie/elektroerozionnye-stanki",
+    sheetMetal: "/oborudovanie/listoobrabatyvayushchee-oborudovanie",
   },
   services: {
     root: "/uslugi",

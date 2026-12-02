@@ -118,13 +118,12 @@ export function ContactsScreen() {
                         {contact.value}
                       </p>
                     </div>
-                    <span className="text-sm text-muted-foreground shrink-0">{contact.note}</span>
                   </m.a>
                 ))}
               </div>
 
               {/* How to get there */}
-              <div className="mt-8">
+              {/* <div className="mt-8">
                 <h4 className="font-mono-tech text-sm text-[var(--accent)] tracking-widest uppercase mb-4">
                   Как добраться
                 </h4>
@@ -138,7 +137,7 @@ export function ContactsScreen() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </div> */}
             </div>
 
             {/* Form */}
